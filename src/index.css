@@ -1,0 +1,109 @@
+/* === sCO2 Digital Twin — Engineering Design System === */
+@import "tailwindcss";
+
+/* CSS Custom Properties (used directly in components) */
+:root {
+  --eng-dark: #0f1115;
+  --eng-panel: rgba(16, 20, 26, 0.88);
+  --eng-border: rgba(48, 58, 74, 0.7);
+  --eng-text: #e2e8f0;
+  --eng-text-muted: #7a8fa8;
+  --eng-accent: #38bdf8;
+  --eng-warning: #facc15;
+  --eng-critical: #ef4444;
+  --eng-success: #22c55e;
+}
+
+/* Tailwind v4 theme extension */
+@theme {
+  --color-eng-dark: #0f1115;
+  --color-eng-panel: #10141a;
+  --color-eng-border: #303a4a;
+  --color-eng-text: #e2e8f0;
+  --color-eng-text-muted: #7a8fa8;
+  --color-eng-accent: #38bdf8;
+  --color-eng-warning: #facc15;
+  --color-eng-critical: #ef4444;
+  --color-eng-success: #22c55e;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Mono', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--eng-dark);
+  color: var(--eng-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* Backdrop panel glassmorphism base */
+.eng-panel {
+  background: var(--eng-panel);
+  border: 1px solid var(--eng-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Engineering monospace data values */
+.eng-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status badge variants */
+.status-normal  { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+.status-warning { background: rgba(250, 204, 21, 0.15); color: #facc15; }
+.status-critical{ background: rgba(239, 68, 68, 0.15);  color: #ef4444; }
+.status-offline { background: rgba(100,116,139,0.15);   color: #64748b; }
+
+/* Timeline range input */
+input[type='range'] {
+  accent-color: var(--eng-accent);
+}
+
+/* Select dropdowns */
+select {
+  background: transparent;
+  color: var(--eng-text);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+select option {
+  background: #0f1115;
+  color: var(--eng-text);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--eng-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--eng-text-muted); }
+
+/* Subtle animation utilities */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-slow { animation: pulse-slow 2.5s ease-in-out infinite; }
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
